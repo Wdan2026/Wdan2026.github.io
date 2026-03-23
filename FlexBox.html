@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox 零基础入门 - 一步步学布局 (完整版)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 页面标题 */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* 每一步的教学卡片 */
+        .step-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 步骤标题栏 */
+        .step-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .step-title span {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-left: 15px;
+        }
+
+        /* 内容区域 */
+        .step-content {
+            padding: 30px;
+        }
+
+        /* 知识点说明 */
+        .knowledge {
+            background: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        .knowledge h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .knowledge code {
+            background: #e0e7ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #667eea;
+        }
+
+        /* 演示区域 */
+        .demo-area {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        /* 控制栏 */
+        .controls {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .control-group {
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 10px;
+        }
+
+        .control-group label {
+            font-weight: bold;
+            margin-right: 10px;
+            color: #333;
+        }
+
+        select, button {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        select {
+            background: white;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+            transform: scale(1.02);
+        }
+
+        /* Flex 容器样式 */
+        .flex-demo {
+            background: #e9ecef;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            padding: 10px;
+        }
+
+        /* 通用项目样式 */
+        .demo-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            margin: 8px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            min-width: 80px;
+            transition: all 0.3s;
+        }
+
+        .demo-item:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .demo-item:nth-child(3) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .demo-item:nth-child(4) {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        /* 代码展示 */
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        .code-block .css-code {
+            color: #ce9178;
+        }
+
+        .code-block .property {
+            color: #9cdcfe;
+        }
+
+        .code-block .value {
+            color: #ce9178;
+        }
+
+        /* 最终成果展示 */
+        .final-demo {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .final-header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .step-content {
+                padding: 20px;
+            }
+            
+            .control-group {
+                display: block;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* 新增：给flex-wrap演示的项目增加固定宽度，更好地展示换行效果 */
+        .wrap-demo .demo-item {
+            width: 120px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 页面标题 -->
+        <div class="header">
+            <h1>🎨 Flexbox 布局从零开始</h1>
+            <p>一步步学习，亲手做出一个完整的页面布局 | 新增 flex-direction 和 flex-wrap 教学</p>
+        </div>
+
+        <!-- ==================== 第一步：认识 Flexbox ==================== -->
+        <div class="step-card">
+            <div class="step-title">
+                📚 第1步：认识 Flexbox
+                <span>核心概念</span>
+            </div>
+            <div class="step-content">
+                <div class="knowledge">
+                    <h3>💡 什么是 Flexbox？</h3>
+                    <p>Flexbox 是一种<strong>一维布局模型</strong>，可以轻松实现元素的对齐、排列和空间分配。</p>
+                    <p style="margin-top: 10px;">✅ 核心：给父元素添加 <code>display: flex;</code>，子元素就自动成为弹性项目！</p>
+                </div>
+                
+                <div class="demo-area">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>✨ 点击按钮：</label>
+                            <button id="step1Btn">添加 display: flex</button>
+                        </div>
+                    </div>
+                    
+                    <div id="step1Demo" class="flex-demo">
+                        <div class="demo-item">项目 1</div>
+                        <div class="demo-item">项目 2</div>
+                        <div class="demo-item">项目 3</div>
+                    </div>
+                    
+                    <div class="code-block" id="step1Code">
+                        <span class="css-code">/* 初始状态 */</span><br>
+                        <span class="css-code">.container {</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">/* 还没有添加 flex */</span><br>
+                        <span class="css-code">}</span>
+                    </div>
+                    
+                    <div class="knowledge" style="margin-top: 15px;">
+                        <p>📖 <strong>观察变化：</strong>添加 <code>display: flex</code> 后，子元素会<strong>水平排列</strong>，这就是 Flexbox 的基础效果！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 第二步：主轴与 justify-content ==================== -->
+        <div class="step-card">
+            <div class="step-title">
+                🎯 第2步：主轴对齐 - justify-content
+                <span>控制水平排列方式</span>
+            </div>
+            <div class="step-content">
+                <div class="knowledge">
+                    <h3>🎨 justify-content 属性</h3>
+                    <p>控制弹性项目在<strong>主轴方向</strong>上的对齐方式。默认主轴是水平方向 →</p>
+                    <p>常用值：<code>flex-start</code> | <code>center</code> | <code>flex-end</code> | <code>space-between</code> | <code>space-around</code></p>
+                </div>
+                
+                <div class="demo-area">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>justify-content:</label>
+                            <select id="justifySelect">
+                                <option value="flex-start">flex-start (左对齐)</option>
+                                <option value="center">center (居中)</option>
+                                <option value="flex-end">flex-end (右对齐)</option>
+                                <option value="space-between">space-between (两端对齐)</option>
+                                <option value="space-around">space-around (环绕分布)</option>
+                            </select>
+                        </div>
+                        <button id="resetJustifyBtn">重置</button>
+                    </div>
+                    
+                    <div id="step2Demo" class="flex-demo" style="display: flex;">
+                        <div class="demo-item">1</div>
+                        <div class="demo-item">2</div>
+                        <div class="demo-item">3</div>
+                    </div>
+                    
+                    <div class="code-block" id="step2Code">
+                        <span class="css-code">.container {</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display: flex;</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">justify-content: <span id="justifyValue">flex-start</span>;</span><br>
+                        <span class="css-code">}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 第三步：交叉轴与 align-items ==================== -->
+        <div class="step-card">
+            <div class="step-title">
+                📐 第3步：交叉轴对齐 - align-items
+                <span>控制垂直排列方式</span>
+            </div>
+            <div class="step-content">
+                <div class="knowledge">
+                    <h3>↕️ align-items 属性</h3>
+                    <p>控制弹性项目在<strong>交叉轴方向</strong>上的对齐方式。交叉轴垂直于主轴 →</p>
+                    <p>常用值：<code>flex-start</code> | <code>center</code> | <code>flex-end</code> | <code>stretch</code></p>
+                </div>
+                
+                <div class="demo-area">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>align-items:</label>
+                            <select id="alignSelect">
+                                <option value="stretch">stretch (拉伸填满)</option>
+                                <option value="flex-start">flex-start (顶部对齐)</option>
+                                <option value="center">center (垂直居中)</option>
+                                <option value="flex-end">flex-end (底部对齐)</option>
+                            </select>
+                        </div>
+                        <button id="resetAlignBtn">重置</button>
+                    </div>
+                    
+                    <div id="step3Demo" class="flex-demo" style="display: flex; min-height: 300px;">
+                        <div class="demo-item" style="height: 60px;">矮</div>
+                        <div class="demo-item" style="height: 100px;">中</div>
+                        <div class="demo-item" style="height: 140px;">高</div>
+                    </div>
+                    
+                    <div class="code-block" id="step3Code">
+                        <span class="css-code">.container {</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display: flex;</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">align-items: <span id="alignValue">stretch</span>;</span><br>
+                        <span class="css-code">}</span>
+                    </div>
+                    
+                    <div class="knowledge" style="margin-top: 15px;">
+                        <p>💡 <strong>提示：</strong>注意观察不同高度的项目如何对齐！<code>stretch</code> 会让所有项目拉伸到一样高。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 新增第4步：flex-direction - 改变主轴方向 ==================== -->
+        <div class="step-card">
+            <div class="step-title">
+                🔄 第4步：改变方向 - flex-direction
+                <span>主轴方向切换</span>
+            </div>
+            <div class="step-content">
+                <div class="knowledge">
+                    <h3>🔄 flex-direction 属性</h3>
+                    <p>定义主轴的方向，从而决定弹性项目的排列方向。这是理解Flex布局动态性的关键！</p>
+                    <p>常用值：<code>row</code> (默认，水平从左到右) | <code>row-reverse</code> (水平从右到左) | <code>column</code> (垂直从上到下) | <code>column-reverse</code> (垂直从下到上)</p>
+                </div>
+                
+                <div class="demo-area">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>flex-direction:</label>
+                            <select id="directionSelect">
+                                <option value="row">row (水平正向 →)</option>
+                                <option value="row-reverse">row-reverse (水平反向 ←)</option>
+                                <option value="column">column (垂直正向 ↓)</option>
+                                <option value="column-reverse">column-reverse (垂直反向 ↑)</option>
+                            </select>
+                        </div>
+                        <button id="resetDirectionBtn">重置</button>
+                    </div>
+                    
+                    <div id="step4Demo" class="flex-demo" style="display: flex; min-height: 280px;">
+                        <div class="demo-item">项目 1</div>
+                        <div class="demo-item">项目 2</div>
+                        <div class="demo-item">项目 3</div>
+                        <div class="demo-item">项目 4</div>
+                    </div>
+                    
+                    <div class="code-block" id="step4Code">
+                        <span class="css-code">.container {</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display: flex;</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">flex-direction: <span id="directionValue">row</span>;</span><br>
+                        <span class="css-code">}</span>
+                    </div>
+                    
+                    <div class="knowledge" style="margin-top: 15px;">
+                        <p>📌 <strong>关键理解：</strong> 改变 <code>flex-direction</code> 后，<code>justify-content</code> 和 <code>align-items</code> 的作用方向也会随之改变（主轴和交叉轴互换）。试试将方向改为 <code>column</code>，然后观察之前的对齐方式效果！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 新增第5步：flex-wrap - 换行控制 ==================== -->
+        <div class="step-card">
+            <div class="step-title">
+                🌊 第5步：换行控制 - flex-wrap
+                <span>处理溢出与响应式</span>
+            </div>
+            <div class="step-content">
+                <div class="knowledge">
+                    <h3>📦 flex-wrap 属性</h3>
+                    <p>控制弹性项目是否换行。当容器宽度不够时，默认会压缩项目，使用 <code>flex-wrap: wrap</code> 可以让项目自动换行，构建真正的网格布局！</p>
+                    <p>常用值：<code>nowrap</code> (默认，不换行) | <code>wrap</code> (换行，从上到下) | <code>wrap-reverse</code> (换行，从下到上)</p>
+                </div>
+                
+                <div class="demo-area">
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>flex-wrap:</label>
+                            <select id="wrapSelect">
+                                <option value="nowrap">nowrap (不换行，压缩项目)</option>
+                                <option value="wrap">wrap (换行，自动折行)</option>
+                                <option value="wrap-reverse">wrap-reverse (反向换行)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label style="margin-left: 10px;">💡 容器宽度：</label>
+                            <button id="narrowBtn">缩窄容器</button>
+                            <button id="wideBtn">恢复宽度</button>
+                        </div>
+                        <button id="resetWrapBtn">重置</button>
+                    </div>
+                    
+                    <div id="step5Demo" class="flex-demo wrap-demo" style="display: flex; flex-wrap: nowrap; transition: all 0.3s; width: 100%; overflow: hidden;">
+                        <div class="demo-item">卡片 1</div>
+                        <div class="demo-item">卡片 2</div>
+                        <div class="demo-item">卡片 3</div>
+                        <div class="demo-item">卡片 4</div>
+                        <div class="demo-item">卡片 5</div>
+                        <div class="demo-item">卡片 6</div>
+                    </div>
+                    
+                    <div class="code-block" id="step5Code">
+                        <span class="css-code">.container {</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display: flex;</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">flex-wrap: <span id="wrapValue">nowrap</span>;</span><br>
+                        <span class="css-code">}</span>
+                    </div>
+                    
+                    <div class="knowledge" style="margin-top: 15px;">
+                        <p>🌟 <strong>实用技巧：</strong> 配合 <code>flex-wrap: wrap</code> 和 <code>gap</code> 属性，可以轻松实现响应式卡片网格。尝试点击“缩窄容器”并切换换行模式，观察换行效果！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 第6步：终极技巧 - 完美居中 ==================== -->
+        <div class="step-card">
+            <div class="step-title">
+                ⭐ 第6步：终极技巧 - 完美居中
+                <span>justify-content + align-items</span>
+            </div>
+            <div class="step-content">
+                <div class="knowledge">
+                    <h3>🎯 一行代码实现水平垂直居中</h3>
+                    <p>结合 <code>justify-content: center</code> 和 <code>align-items: center</code>，轻松实现完美居中！无论主轴方向如何，都能轻松居中。</p>
+                </div>
+                
+                <div class="demo-area">
+                    <div class="controls">
+                        <button id="centerBtn">✨ 点击实现完美居中 ✨</button>
+                        <button id="resetCenterBtn" style="background: #6c757d;">重置</button>
+                    </div>
+                    
+                    <div id="step6Demo" class="flex-demo" style="display: flex; min-height: 300px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="demo-item" style="background: white; color: #667eea;">✨ 我居中啦！ ✨</div>
+                    </div>
+                    
+                    <div class="code-block" id="step6Code">
+                        <span class="css-code">.container {</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display: flex;</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">justify-content: center;</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">align-items: center;</span><br>
+                        <span class="css-code">}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 第7步：实战 - 完成一个完整页面 ==================== -->
+        <div class="step-card">
+            <div class="step-title">
+                🚀 第7步：实战演练 - 制作个人卡片页面
+                <span>综合应用</span>
+            </div>
+            <div class="step-content">
+                <div class="knowledge">
+                    <h3>🎨 现在，让我们用学到的知识做一个完整的页面组件！</h3>
+                    <p>这个卡片页面使用了：</p>
+                    <ul style="margin-left: 30px; margin-top: 10px;">
+                        <li>✅ Flexbox 导航栏（justify-content + align-items）</li>
+                        <li>✅ 卡片网格布局（flex-wrap + gap + flex-direction响应式）</li>
+                        <li>✅ 响应式适配（媒体查询 + flex-wrap）</li>
+                    </ul>
+                </div>
+                
+                <!-- 最终成品展示 -->
+                <div id="finalDemo" class="final-demo">
+                    <div class="final-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                            <div style="font-size: 1.5rem; font-weight: bold;">🎨 我的品牌</div>
+                            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                                <a href="#" style="color: white; text-decoration: none;">首页</a>
+                                <a href="#" style="color: white; text-decoration: none;">作品集</a>
+                                <a href="#" style="color: white; text-decoration: none;">关于我</a>
+                                <a href="#" style="color: white; text-decoration: none;">联系</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 30px;">
+                        <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+                            <div style="flex: 1; min-width: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 20px; text-align: center;">
+                                <div style="font-size: 3rem;">👨‍💻</div>
+                                <h3 style="margin: 15px 0;">前端开发</h3>
+                                <p>热爱学习，热爱分享</p>
+                            </div>
+                            <div style="flex: 2; min-width: 250px; background: #f8f9fa; padding: 30px; border-radius: 20px;">
+                                <h3 style="color: #667eea; margin-bottom: 15px;">📌 我的技能</h3>
+                                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                    <span style="background: #e9ecef; padding: 8px 16px; border-radius: 20px;">HTML5</span>
+                                    <span style="background: #e9ecef; padding: 8px 16px; border-radius: 20px;">CSS3</span>
+                                    <span style="background: #e9ecef; padding: 8px 16px; border-radius: 20px;">JavaScript</span>
+                                    <span style="background: #e9ecef; padding: 8px 16px; border-radius: 20px;">Flexbox</span>
+                                    <span style="background: #e9ecef; padding: 8px 16px; border-radius: 20px;">响应式设计</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 30px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: space-between;">
+                            <div style="flex: 1; min-width: 150px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+                                <div style="font-size: 2rem;">🎯</div>
+                                <h4>项目经验</h4>
+                                <p style="font-size: 0.9rem;">10+ 实战项目</p>
+                            </div>
+                            <div style="flex: 1; min-width: 150px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+                                <div style="font-size: 2rem;">💡</div>
+                                <h4>技术博客</h4>
+                                <p style="font-size: 0.9rem;">分享学习心得</p>
+                            </div>
+                            <div style="flex: 1; min-width: 150px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
+                                <div style="font-size: 2rem;">🤝</div>
+                                <h4>开源贡献</h4>
+                                <p style="font-size: 0.9rem;">参与社区建设</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="success-message">
+                    🎉 恭喜！你已经完成了 Flexbox 的完整学习！🎉<br>
+                    现在你可以用 flex-direction 切换方向，用 flex-wrap 构建响应式网格，自由创造任何布局了！
+                </div>
+                
+                <div class="code-block" style="margin-top: 20px;">
+                    <span class="css-code">/* 完整页面的核心 Flexbox 代码 */</span><br><br>
+                    <span class="css-code">/* 导航栏 */</span><br>
+                    <span class="css-code">.navbar {</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display: flex;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">justify-content: space-between;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">align-items: center;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">flex-wrap: wrap;</span><br>
+                    <span class="css-code">}</span><br><br>
+                    <span class="css-code">/* 技能标签网格 */</span><br>
+                    <span class="css-code">.skills {</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display: flex;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">gap: 10px;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">flex-wrap: wrap;</span><br>
+                    <span class="css-code">}</span><br><br>
+                    <span class="css-code">/* 卡片网格布局 - 响应式 */</span><br>
+                    <span class="css-code">.card-container {</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display: flex;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">gap: 20px;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">flex-wrap: wrap;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="property">justify-content: space-between;</span><br>
+                    <span class="css-code">}</span><br><br>
+                    <span class="css-code">/* 移动端切换为列布局 */</span><br>
+                    <span class="css-code">@media (max-width: 768px) {</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="css-code">.card-container {</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">flex-direction: column;</span><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="css-code">}</span><br>
+                    <span class="css-code">}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 第一步：添加 display: flex ====================
+        const step1Demo = document.getElementById('step1Demo');
+        const step1Btn = document.getElementById('step1Btn');
+        const step1Code = document.getElementById('step1Code');
+        
+        let flexAdded = false;
+        step1Btn.addEventListener('click', () => {
+            if (!flexAdded) {
+                step1Demo.style.display = 'flex';
+                step1Code.innerHTML = `<span class="css-code">.container {</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display: flex;</span> <span class="value">/* ✅ 添加成功！子元素水平排列 */</span><br><span class="css-code">}</span>`;
+                step1Btn.textContent = '已添加 flex ✓';
+                step1Btn.style.background = '#28a745';
+                flexAdded = true;
+            }
+        });
+
+        // ==================== 第二步：justify-content ====================
+        const step2Demo = document.getElementById('step2Demo');
+        const justifySelect = document.getElementById('justifySelect');
+        const justifyValue = document.getElementById('justifyValue');
+        const resetJustifyBtn = document.getElementById('resetJustifyBtn');
+        
+        function updateJustify() {
+            const value = justifySelect.value;
+            step2Demo.style.justifyContent = value;
+            justifyValue.textContent = value;
+        }
+        
+        justifySelect.addEventListener('change', updateJustify);
+        resetJustifyBtn.addEventListener('click', () => {
+            justifySelect.value = 'flex-start';
+            updateJustify();
+        });
+        updateJustify();
+
+        // ==================== 第三步：align-items ====================
+        const step3Demo = document.getElementById('step3Demo');
+        const alignSelect = document.getElementById('alignSelect');
+        const alignValue = document.getElementById('alignValue');
+        const resetAlignBtn = document.getElementById('resetAlignBtn');
+        
+        function updateAlign() {
+            const value = alignSelect.value;
+            step3Demo.style.alignItems = value;
+            alignValue.textContent = value;
+        }
+        
+        alignSelect.addEventListener('change', updateAlign);
+        resetAlignBtn.addEventListener('click', () => {
+            alignSelect.value = 'stretch';
+            updateAlign();
+        });
+        updateAlign();
+
+        // ==================== 第四步：flex-direction 新增 ====================
+        const step4Demo = document.getElementById('step4Demo');
+        const directionSelect = document.getElementById('directionSelect');
+        const directionValue = document.getElementById('directionValue');
+        const resetDirectionBtn = document.getElementById('resetDirectionBtn');
+        
+        function updateDirection() {
+            const value = directionSelect.value;
+            step4Demo.style.flexDirection = value;
+            directionValue.textContent = value;
+            // 为了演示效果，当方向为 column 或 column-reverse 时稍微增加一点高度让布局更明显
+            if (value === 'column' || value === 'column-reverse') {
+                step4Demo.style.minHeight = '320px';
+            } else {
+                step4Demo.style.minHeight = 'auto';
+            }
+        }
+        
+        directionSelect.addEventListener('change', updateDirection);
+        resetDirectionBtn.addEventListener('click', () => {
+            directionSelect.value = 'row';
+            updateDirection();
+        });
+        updateDirection();
+
+        // ==================== 第五步：flex-wrap 新增 ====================
+        const step5Demo = document.getElementById('step5Demo');
+        const wrapSelect = document.getElementById('wrapSelect');
+        const wrapValue = document.getElementById('wrapValue');
+        const resetWrapBtn = document.getElementById('resetWrapBtn');
+        const narrowBtn = document.getElementById('narrowBtn');
+        const wideBtn = document.getElementById('wideBtn');
+        
+        function updateWrap() {
+            const value = wrapSelect.value;
+            step5Demo.style.flexWrap = value;
+            wrapValue.textContent = value;
+        }
+        
+        wrapSelect.addEventListener('change', updateWrap);
+        resetWrapBtn.addEventListener('click', () => {
+            wrapSelect.value = 'nowrap';
+            updateWrap();
+            step5Demo.style.width = '100%';
+        });
+        
+        narrowBtn.addEventListener('click', () => {
+            step5Demo.style.width = '380px';
+        });
+        
+        wideBtn.addEventListener('click', () => {
+            step5Demo.style.width = '100%';
+        });
+        
+        updateWrap();
+
+        // ==================== 第六步：完美居中 (原第四步重构) ====================
+        const step6Demo = document.getElementById('step6Demo');
+        const centerBtn = document.getElementById('centerBtn');
+        const resetCenterBtn = document.getElementById('resetCenterBtn');
+        
+        centerBtn.addEventListener('click', () => {
+            step6Demo.style.justifyContent = 'center';
+            step6Demo.style.alignItems = 'center';
+            centerBtn.style.background = '#28a745';
+            centerBtn.textContent = '已居中 ✓';
+            setTimeout(() => {
+                centerBtn.style.background = '#667eea';
+                centerBtn.textContent = '✨ 点击实现完美居中 ✨';
+            }, 1500);
+        });
+        
+        resetCenterBtn.addEventListener('click', () => {
+            step6Demo.style.justifyContent = 'flex-start';
+            step6Demo.style.alignItems = 'stretch';
+        });
+    </script>
+</body>
+</html>
+```
