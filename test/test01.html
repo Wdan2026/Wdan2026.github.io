@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>10个案例汇总页（教师完整版）</title>
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+	</head>
+	<body>
+		<div class="container py-4">
+			<h1 class="mb-4">第5周第2课时：导航与多页面跳转 · 10个案例汇总</h1>
+
+			<!-- 案例1：标准多页面结构 -->
+			<div class="card mb-3">
+				<div class="card-header">案例1：标准多页面结构</div>
+				<div class="card-body">
+					<p>index.html、about.html、skill.html、work.html</p>
+				</div>
+			</div>
+
+			<!-- 案例2：基础导航 -->
+			<div class="card mb-3">
+				<div class="card-header">案例2：基础导航</div>
+				<div class="card-body">
+					<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+						<div class="container">
+							<a class="navbar-brand" href="index.html">个人主页</a>
+						</div>
+					</nav>
+				</div>
+			</div>
+
+			<!-- 案例3：响应式导航 -->
+			<div class="card mb-3">
+				<div class="card-header">案例3：响应式导航</div>
+				<div class="card-body">
+					<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+						<div class="container">
+							<a class="navbar-brand" href="index.html">个人主页</a>
+							<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+								<span class="navbar-toggler-icon"></span>
+							</button>
+							<div class="collapse navbar-collapse" id="navMenu">
+								<ul class="navbar-nav ms-auto">
+									<li class="nav-item"><a class="nav-link" href="index.html">首页</a></li>
+									<li class="nav-item"><a class="nav-link" href="about.html">关于我</a></li>
+									<li class="nav-item"><a class="nav-link" href="skill.html">技能</a></li>
+									<li class="nav-item"><a class="nav-link" href="work.html">作品</a></li>
+								</ul>
+							</div>
+						</div>
+					</nav>
+				</div>
+			</div>
+
+			<!-- 案例4：页面跳转 -->
+			<div class="card mb-3">
+				<div class="card-header">案例4：页面跳转</div>
+				<div class="card-body">
+					<a href="./about.html" class="btn btn-primary">跳转到关于我</a>
+					<a href="./skill.html" class="btn btn-success ms-2">跳转到技能</a>
+					<a href="./work.html" class="btn btn-warning ms-2">跳转到作品</a>
+				</div>
+			</div>
+
+			<!-- 案例5：返回上一级 -->
+			<div class="card mb-3">
+				<div class="card-header">案例5：返回上一级</div>
+				<div class="card-body">
+					<a href="../index.html" class="btn btn-outline-secondary">← 返回首页</a>
+				</div>
+			</div>
+
+			<!-- 案例6：锚点跳转 -->
+			<div class="card mb-3">
+				<div class="card-header">案例6：锚点跳转</div>
+				<div class="card-body">
+					<a href="#skill" class="btn btn-info">跳转到技能区域</a>
+					<div id="skill" class="mt-4 p-3 border">
+						<h3>我的技能</h3>
+						<p>HTML / CSS / Bootstrap</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- 案例7：返回顶部 -->
+			<div class="card mb-3">
+				<div class="card-header">案例7：返回顶部</div>
+				<div class="card-body">
+					<a href="#top" class="btn btn-dark w-100">↑ 返回顶部</a>
+				</div>
+			</div>
+
+			<!-- 案例8：全站统一导航 -->
+			<div class="card mb-3">
+				<div class="card-header">案例8：全站统一导航</div>
+				<div class="card-body">
+					<p class="text-muted">所有页面复制相同导航代码，保持统一</p>
+				</div>
+			</div>
+
+			<!-- 案例9：统一页脚 -->
+			<div class="card mb-3">
+				<div class="card-header">案例9：统一页脚</div>
+				<div class="card-body">
+					<footer class="bg-dark text-white text-center p-3">
+						<p>© 2026 个人品牌网站 | 版权所有</p>
+						<a href="#top" class="text-white">返回顶部</a>
+					</footer>
+				</div>
+			</div>
+
+			<!-- 案例10：综合案例 -->
+			<div class="card mb-3">
+				<div class="card-header">案例10：综合案例（完整个人主页）</div>
+				<div class="card-body">
+					<p class="text-success">已整合全部功能：导航 + 跳转 + 锚点 + 页脚</p>
+				</div>
+			</div>
+		</div>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+	</body>
+</html>
